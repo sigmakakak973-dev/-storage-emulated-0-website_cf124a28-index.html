@@ -1,0 +1,20 @@
+{
+  "name": "telegram-unlockffbeta-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bot Telegram untuk menjalankan alur unlockffbeta.com melalui Puppeteer.",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "check": "node --check index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "17.4.2",
+    "node-telegram-bot-api": "1.1.2",
+    "puppeteer": "24.39.1"
+  }
+}
