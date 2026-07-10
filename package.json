@@ -1,0 +1,20 @@
+{
+  "name": "nexus-game-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bot Telegram dengan 30 game chat, profil, streak, hadiah harian, dan leaderboard.",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "check": "find src test -name '*.js' -exec node --check {} \\; && node --check index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "17.4.2",
+    "node-telegram-bot-api": "1.1.2"
+  }
+}
