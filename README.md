@@ -1,70 +1,78 @@
-# NEXUS Telegram Bot
+# NEXUS Game Bot
 
-Bot Telegram serbaguna berbasis Node.js untuk belajar, hiburan, moderasi grup,
-dan otomasi formulir `unlockffbeta.com`.
+Bot Telegram Node.js berisi 30 game chat tanpa uang asli, iklan, atau API
+eksternal. Semua game memakai satu token bot dan berjalan dengan long polling.
 
-Bot ini tidak mencoba melewati Cloudflare Turnstile atau perlindungan anti-bot.
-Jika verifikasi Cloudflare muncul, proses dihentikan dan pengguna menerima pesan
-yang jelas.
+## Fitur
 
-## Persyaratan
+- 30 game yang dapat dimainkan lewat tombol atau `/play`
+- Menu interaktif lima halaman
+- Poin, level, win rate, streak, dan game favorit
+- Hadiah harian dan leaderboard
+- Data JSON persisten dengan penulisan atomik
+- Satu sesi game aktif per pengguna per chat
 
-- Node.js 20 atau lebih baru
-- Token bot dari [BotFather](https://t.me/BotFather)
+## Daftar 30 game
 
-## Instalasi
+| # | Game | # | Game |
+|---:|---|---:|---|
+| 1 | Kuis Umum | 16 | Anagram |
+| 2 | Kuis Sains | 17 | Sinonim |
+| 3 | Kuis Geografi | 18 | Antonim |
+| 4 | Kuis Sejarah | 19 | Kata Hilang |
+| 5 | Kuis Olahraga | 20 | Hangman |
+| 6 | Kuis Film | 21 | Tebak Angka |
+| 7 | Kuis Musik | 22 | Math Rush |
+| 8 | Kuis Gaming | 23 | Urutan Angka |
+| 9 | Benar atau Salah | 24 | Angka Hilang |
+| 10 | Teka-teki Logika | 25 | Kode Rahasia |
+| 11 | Siapa Aku? | 26 | Sambung Kata |
+| 12 | Tebak Hewan | 27 | Tes Memori |
+| 13 | Tebak Kota | 28 | Batu Gunting Kertas |
+| 14 | Tebak Emoji | 29 | Suit Jawa |
+| 15 | Tebak Kata | 30 | Arena Monster |
+
+## Perintah
+
+| Perintah | Fungsi |
+|---|---|
+| `/start`, `/menu`, `/games` | Buka menu 30 game |
+| `/play <nomor atau nama>` | Mulai game, contoh `/play 21` |
+| `/jawab <jawaban>` | Jawab pertanyaan atau pilih aksi |
+| `/hint` | Ambil petunjuk jika tersedia |
+| `/skip` | Akhiri game aktif |
+| `/profil` | Lihat poin dan statistik |
+| `/leaderboard` | Lihat 10 pemain teratas |
+| `/daily` | Ambil 25 poin sekali per hari |
+| `/help` | Lihat bantuan |
+| `/ping` | Cek status bot |
+
+Memulai game baru otomatis menggantikan sesi game lama milik pengguna tersebut.
+
+## Menjalankan
+
+Persyaratan: Node.js 20 atau lebih baru.
 
 ```bash
 npm install
 cp .env.example .env
 ```
 
-Isi `TELEGRAM_TOKEN` di `.env`, lalu jalankan:
+Isi `.env`:
+
+```dotenv
+TELEGRAM_TOKEN=token_dari_BotFather
+DATA_FILE=data/game-data.json
+```
+
+Jalankan:
 
 ```bash
 npm start
 ```
 
-## Konfigurasi
-
-| Variabel | Keterangan | Default |
-| --- | --- | --- |
-| `TELEGRAM_TOKEN` | Token bot Telegram | wajib |
-| `AUTO_ID` | ID default untuk `/autostart` | kosong |
-| `INTERVAL_MS` | Interval auto-unlock dalam milidetik | `3600000` |
-| `HEADLESS` | Gunakan `false` untuk menampilkan browser lokal | `true` |
-| `DATA_FILE` | Lokasi penyimpanan catatan, tugas, poin, dan pengaturan grup | `data/bot-data.json` |
-
-Interval minimum adalah satu menit untuk mencegah proses browser berjalan terlalu
-sering.
-
-## Menu Pelajar
-
-- `/catat <teks>`, `/catatan`, `/hapuscatatan <nomor>`
-- `/tugas tambah <teks>`, `/tugas`, `/tugas selesai <nomor>`
-- `/hitung <ekspresi>`
-- `/pomodoro [menit]`, `/pomostop`
-
-## Menu Hiburan
-
-- `/quiz`, `/jawab <jawaban>`
-- `/tebakmulai`, `/tebak <angka>`
-- `/quote`, `/profil`
-
-## Menu Grup
-
-- `/welcome on|off`, `/antispam on|off`, `/groupstatus`
-- `/kick`, `/ban`, `/mute`, dan `/unmute` dengan membalas pesan anggota
-- `/unban <user_id>`
-
-Bot harus menjadi admin grup agar dapat menghapus pesan atau memoderasi anggota.
-
-## Menu Unlock
-
-- `/unlock <ID>`
-- `/autostart [ID]`, `/autostop`, `/autostatus`
-
-Gunakan `/start`, `/menu`, atau `/help` untuk membuka menu interaktif.
+Telegram hanya mengizinkan satu proses long polling untuk satu token. Hentikan
+proses bot lama sebelum menjalankan proses baru agar tidak terjadi error 409.
 
 ## Pemeriksaan
 
@@ -74,8 +82,4 @@ npm test
 npm audit --omit=dev
 ```
 
-## Batasan
-
-Otomasi bergantung pada selector halaman yang diminta: `#btnGuest`,
-`#acctInput`, `#btnStart`, `#btnNext`, dan `#resultCard`. Perubahan antarmuka
-situs dapat memerlukan penyesuaian selector.
+Data pemain disimpan di `data/game-data.json` dan tidak masuk Git.

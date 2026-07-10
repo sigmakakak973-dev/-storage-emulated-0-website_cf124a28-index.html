@@ -1,13 +1,13 @@
 {
-  "name": "nexus-telegram-bot",
+  "name": "nexus-game-bot",
   "version": "1.0.0",
   "private": true,
-  "description": "Bot Telegram serbaguna untuk pelajar, hiburan, grup, dan otomasi web.",
+  "description": "Bot Telegram dengan 30 game chat, profil, streak, hadiah harian, dan leaderboard.",
   "type": "module",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "check": "node --check index.js && for file in src/*.js test/*.js; do node --check \"$file\" || exit 1; done",
+    "check": "find src test -name '*.js' -exec node --check {} \\; && node --check index.js",
     "test": "node --test"
   },
   "engines": {
@@ -15,7 +15,6 @@
   },
   "dependencies": {
     "dotenv": "17.4.2",
-    "node-telegram-bot-api": "1.1.2",
-    "puppeteer": "24.39.1"
+    "node-telegram-bot-api": "1.1.2"
   }
 }
