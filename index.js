@@ -5,6 +5,12 @@ import dotenv from "dotenv";
 import TelegramBot from "node-telegram-bot-api";
 import puppeteer from "puppeteer";
 
+import { registerEntertainmentCommands } from "./src/entertainment.js";
+import { registerGroupCommands } from "./src/group.js";
+import { BOT_COMMANDS, mainMenuText, registerMenu } from "./src/menu.js";
+import { JsonStore } from "./src/storage.js";
+import { registerStudentCommands } from "./src/student.js";
+
 dotenv.config({ quiet: true });
 
 const TARGET_URL = "https://unlockffbeta.com/";
@@ -339,20 +345,6 @@ async function runUnlockForChat(bot, chatId, accountId, { automatic = false } = 
   }
 }
 
-function helpText() {
-  return [
-    "Perintah yang tersedia:",
-    "/unlock <ID> - menjalankan unlock satu kali",
-    "/ping - memeriksa status bot",
-    "/autostart [ID] - menjalankan unlock otomatis",
-    "/autostop - menghentikan unlock otomatis",
-    "/autostatus - melihat status unlock otomatis",
-    "/help - menampilkan bantuan",
-    "",
-    "Jika ID tidak diberikan pada /autostart, bot memakai AUTO_ID dari .env.",
-  ].join("\n");
-}
-
 function stopAutoJob(chatId) {
   const job = autoJobs.get(chatId);
 
@@ -394,19 +386,44 @@ function startAutoJob(bot, chatId, accountId) {
   return intervalMs;
 }
 
-export function createBot(token) {
+export function createBot(
+  token,
+  { dataFile = process.env.DATA_FILE || "data/bot-data.json" } = {},
+) {
   if (!token) {
     throw new Error("TELEGRAM_TOKEN belum diisi di file .env.");
   }
 
   const bot = new TelegramBot(token, { polling: true });
+  const store = new JsonStore(dataFile);
+
+  registerMenu(bot);
+  registerStudentCommands(bot, store);
+  registerEntertainmentCommands(bot, store);
+  registerGroupCommands(bot, store);
+  void bot.setMyCommands(BOT_COMMANDS).catch((error) => {
+    console.error(`Gagal mengatur daftar perintah: ${error.message}`);
+  });
 
   bot.onText(/^\/ping(?:@\w+)?$/, async (message) => {
     await bot.sendMessage(message.chat.id, "Pong. Bot aktif.");
   });
 
   bot.onText(/^\/help(?:@\w+)?$/, async (message) => {
-    await bot.sendMessage(message.chat.id, helpText());
+    await bot.sendMessage(message.chat.id, mainMenuText(), {
+      reply_markup: {
+        inline_keyboard: [
+          [
+            { text: "📚 Pelajar", callback_data: "menu:student" },
+            { text: "🎮 Hiburan", callback_data: "menu:fun" },
+          ],
+          [
+            { text: "🛡️ Grup", callback_data: "menu:group" },
+            { text: "🔓 Unlock", callback_data: "menu:unlock" },
+          ],
+        ],
+      },
+    });
   });
 
   bot.onText(/^\/unlock(?:@\w+)?(?:\s+(\S+))?$/, async (message, match) => {

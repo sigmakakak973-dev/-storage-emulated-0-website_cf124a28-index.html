@@ -1,13 +1,14 @@
 {
-  "name": "telegram-unlockffbeta-bot",
+  "name": "nexus-telegram-bot",
   "version": "1.0.0",
   "private": true,
-  "description": "Bot Telegram untuk menjalankan alur unlockffbeta.com melalui Puppeteer.",
+  "description": "Bot Telegram serbaguna untuk pelajar, hiburan, grup, dan otomasi web.",
   "type": "module",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "check": "node --check index.js"
+    "check": "node --check index.js && for file in src/*.js test/*.js; do node --check \"$file\" || exit 1; done",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=20"
